@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<title>ExpenseTrack · Offline Expense Tracker</title>
+<style>
+:root{--bg:#f0fdfa;--ink:#0f172a;--muted:#64748b;--line:#ccfbf1;--brand:#0f766e;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.wrap{max-width:900px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:22px;margin:0}h1 span{color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi span{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:22px;margin-top:4px}
+form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px}
+input,select{padding:10px;border:1px solid #d1e7e4;border-radius:10px;font:inherit;width:100%;background:#fff}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #99f6e4}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bars div{margin:8px 0}.bars .t{display:flex;justify-content:space-between;font-size:13px}
+.bars .b{height:9px;background:#e2f7f4;border-radius:99px;overflow:hidden;margin-top:4px}.bars .b i{display:block;height:100%;background:var(--brand)}
+.bars .b i.over{background:#dc2626}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid #eef6f5;text-align:left}th{color:var(--muted);font-weight:500;font-size:12px}.r{text-align:right}
+.x{background:none;border:0;color:#94a3b8;cursor:pointer;font-size:16px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#ccfbf1;color:#115e59;font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){form{grid-template-columns:1fr 1fr}.g2,.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Expense<span>Track</span></h1>
+    <div class="tools">
+      <input type="month" id="month">
+      <button class="btn ghost" id="csv">Export CSV</button>
+    </div>
+  </header>
+  <section class="kpis">
+    <div class="card kpi"><span>Spent this month</span><strong id="spent">₹0</strong></div>
+    <div class="card kpi"><span>Monthly budget</span><strong id="budgetK">₹0</strong></div>
+    <div class="card kpi"><span>Left to spend</span><strong id="left">₹0</strong></div>
+  </section>
+  <div class="card">
+    <form id="f">
+      <input name="title" placeholder="What did you spend on?" required>
+      <input name="amount" type="number" min="1" step="0.01" placeholder="Amount ₹" required>
+      <select name="cat"></select>
+      <input name="date" type="date" required>
+      <button class="btn">Add</button>
+    </form>
+  </div>
+  <section class="g2">
+    <div class="card"><b>By category</b> <span class="pill">budget vs spent</span><div class="bars" id="bars"></div></div>
+    <div class="card"><b>Budgets</b><div id="budgets"></div></div>
+  </section>
+  <div class="card"><b>Transactions</b><table id="list"></table></div>
+  <p style="color:#64748b;font-size:12px">Works offline and keeps data on this device only (localStorage). Install it from your browser menu to use it like an app.</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
