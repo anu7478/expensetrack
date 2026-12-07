@@ -9,7 +9,8 @@ const store = {
 
 let items = store.get('et-items', null);
 let budget = store.get('et-budget', DEFAULT_BUDGET);
-const today = new Date().toISOString().slice(0, 10);
+const now = new Date();
+const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); // local date, not UTC
 $('month').value = today.slice(0, 7);
 
 if (!items) { // first run: demo data so the app isn't empty
